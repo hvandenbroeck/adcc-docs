@@ -1,0 +1,187 @@
+# Adobe Campaign Classic server-side JavaScript API
+
+> Reference for the Adobe Campaign Classic (build 7 (9421)) server-side JavaScript API: global functions, native classes, and schema SOAP methods. 1209 entries across 148 pages.
+
+Each page marks the evidence for every fact (official 2017 docs, Adobe's shipped code, or the server binary). Binary-only facts are inferred; nothing was run on a live instance. Read contexts.md first: where a script runs decides which functions exist.
+
+- [Contexts](contexts.md): where each script runs and which API set it gets
+- [Index (JSON)](index.json): every page and a function-name to page lookup
+- [README](README.md): overview
+
+## Application, reports, internals
+- [application object](reference/Application.md): Gives information about the instance and the current session, and access to schemas, database keys and connections.
+- [BroadLogNormalizer class](reference/BroadLogNormalizer.md): Internal class that normalizes SMTP error messages with a set of rules.
+- [Current operator](reference/CurrentOperator.md): Information and rights of the operator who runs the script, reached through application.operator.
+- [Deliverability class](reference/Deliverability.md): Internal client that downloads rules from, and sends data to, Adobe's Deliverability Server.
+- [Mdc class](reference/Mdc.md): Sets and reads named values of the server's logging context.
+- [Delivery message functions](reference/delivery-message-functions.md): Functions on the delivery and message objects used while messages are personalized.
+- [Expression analysis functions](reference/expression-functions.md): Parse query expressions against a schema and check which fields they use.
+- [Interaction engine functions](reference/interaction-functions.md): Internal functions of the offer engine that propose offers and queue proposition records.
+- [Post-upgrade check functions](reference/postupgrade-functions.md): Functions available only in post-upgrade scripts to report problems found before or during an upgrade.
+- [Job progress functions](reference/progress-functions.md): Report the progress of the current job and record named result values.
+- [Report and form runtime functions](reference/report-functions.md): Internal helpers that generated report and web app pages use to build charts, tables and schema contexts.
+- [Schema registration functions](reference/schema-registration-functions.md): Register temporary schemas at run time, read schema definitions and refresh translated strings.
+
+## Builder, report, cube SOAP
+- [xtk:builder (database, schemas and packages)](reference/xtk-builder.md): Server methods that create and update the database, generate schemas, install packages, run SQL or JavaScript and manage Full FDA data.
+- [xtk:olapAggregate (cube aggregates)](reference/xtk-olapAggregate.md): Server methods that prepare the workflow of a cube aggregate and update an aggregate.
+- [xtk:olapCube (cubes)](reference/xtk-olapCube.md): Server methods that load cubes, query their data, compute aggregates, export lists from cube cells and help edit binnings.
+- [xtk:olapDimension (cube dimensions)](reference/xtk-olapDimension.md): Server methods that build and update the dimensions of a cube.
+- [xtk:olapMeasure (cube measures)](reference/xtk-olapMeasure.md): One server method that is called after a cube measure changes.
+- [xtk:report (reports)](reference/xtk-report.md): Server methods that list, build, save, publish and export Campaign reports and their data.
+
+## Core functions and classes
+- [File](reference/File.md): Reads, writes and manages files and folders on the application server.
+- [HttpClientRequest](reference/HttpClientRequest.md): Sends HTTP requests from server-side JavaScript, synchronously or asynchronously.
+- [decryptPassword](reference/decryptPassword.md): Returns the clear text of an encrypted password. Internal function; do not use it in custom code.
+- [executeQuery](reference/executeQuery.md): Runs a query and calls a function for every record. Undocumented by Adobe.
+- [getOption](reference/getOption.md): Reads the value of a platform option (xtk:option).
+- [loadLibrary](reference/loadLibrary.md): Loads and runs a JavaScript library stored in Campaign (xtk:javascript).
+- [logInfo](reference/logInfo.md): Writes an information message to the log. logWarning, logError and logVerbose take the same arguments.
+- [Schema entities (get, create, load, save)](reference/schema-entities.md): Read, create and save database records as JavaScript objects, through objects such as nms.recipient and NLWS.nmsRecipient.
+- [sqlExec](reference/sqlExec.md): Runs an SQL statement that changes data, with optional bound values.
+- [xtk:queryDef#ExecuteQuery](reference/xtk-queryDef-ExecuteQuery.md): Runs a query on any schema and returns the result as XML. This is the standard way to read data.
+
+## Database and SQL
+- [DBEngine (database connection)](reference/DBEngine.md): A database connection that runs SQL statements, queries and transactions, and tells which database engine it uses.
+- [Full FDA (FFDA) functions](reference/ffda-functions.md): Internal helpers for instances that store data in a cloud database with Full FDA.
+- [ID and date functions](reference/id-and-date-functions.md): getNewIdRange reserves identifiers for bulk inserts and getCurrentDate returns the date of the database server.
+- [setOption](reference/setOption.md): Writes a platform option (xtk:option), and creates it if it does not exist.
+- [SQL table and temporary schema functions](reference/sql-table-functions.md): Functions that create, empty and drop SQL tables and indexes, run SQL scripts, and create the table of a registered schema.
+- [sqlExecOnDataSource](reference/sqlExecOnDataSource.md): Runs an SQL statement that changes data on a chosen data source, with optional bound values.
+- [SQL functions that return one value](reference/sqlGet-functions.md): The sqlGet functions run an SQL query and return one value as a string, number or date, from the platform database or another data source.
+- [sqlSelect](reference/sqlSelect.md): Runs an SQL query and returns the rows as XML, shaped by a format string.
+
+## Delivery SOAP
+- [nms:delivery methods](reference/nms-delivery.md): SOAP methods that prepare, send, control, preview and monitor deliveries, including the mid-sourcing and transactional message methods.
+- [nms:trackingUrl methods](reference/nms-trackingUrl.md): SOAP methods that generate web tracking tags and set up tracking server instances.
+
+## Files, templates, transfer
+- [FTP](reference/FTP.md): Lists, downloads, uploads and deletes files on an FTP server.
+- [MemoryBuffer](reference/MemoryBuffer.md): Holds binary data in memory and converts it to and from text, Base64, hexadecimal and files.
+- [ZipFile](reference/ZipFile.md): Creates, reads and changes ZIP archives on the application server.
+- [Delivery content functions](reference/delivery-content-functions.md): Find the fields and links used in delivery content, and the log tables of a target mapping.
+- [Environment and system functions](reference/environment-functions.md): Read server settings and paths, pause a script, and run operating system commands.
+- [File functions](reference/file-functions.md): Global functions that read, write, rename and measure files on the application server.
+- [JavaScript template functions](reference/template-functions.md): Evaluate and convert JavaScript templates (JST), the syntax used in personalized content.
+- [XSLT functions](reference/xslt-functions.md): Transform XML with XSL style sheets and apply XML difference documents.
+
+## Schema SOAP (crm-extAccount)
+- [crm:webex](reference/crm-webex.md): Lists the WebEx meetings, events and sessions of a WebEx external account.
+- [ncm:channel](reference/ncm-channel.md): Methods that browse, organize and check rights on the folders of content management.
+- [ncm:content](reference/ncm-content.md): Reads XML from a URL and transforms it with a style sheet.
+- [ncm:publishing](reference/ncm-publishing.md): Transforms content with XSLT or JavaScript and generates the output of publication templates.
+- [nl:monitoring](reference/nl-monitoring.md): Reports the state of server processes and reads server log files.
+- [nms:address](reference/nms-address.md): Returns the latest changes to quarantined addresses.
+- [nms:asset](reference/nms-asset.md): Methods that store, publish, lock and approve marketing resources.
+- [nms:batchEvent](reference/nms-batchEvent.md): Inserts Message Center events into the batch queue.
+- [nms:budget](reference/nms-budget.md): Methods that calculate and update campaign budgets, expense lines and invoices.
+- [nms:centralCatalog](reference/nms-centralCatalog.md): Approval methods for campaign packages in distributed marketing.
+- [nms:cusResource](reference/nms-cusResource.md): Methods that create and push the custom resources shared with Adobe Campaign Standard.
+- [nms:deliveryMapping](reference/nms-deliveryMapping.md): Hidden methods that create and update the schemas behind a custom target mapping.
+- [nms:document](reference/nms-document.md): Methods that upload, download and publish the files of documents.
+- [nms:eventHisto](reference/nms-eventHisto.md): Methods on the archive of Message Center events.
+- [nms:extAccount](reference/nms-extAccount.md): Methods on external accounts for connection tests, CRM setup, Federated Data Access, web analytics and social channels.
+- [nms:gdprRequest](reference/nms-gdprRequest.md): Creates and confirms privacy requests to access or delete a person's data.
+
+## Schema SOAP (group-program)
+- [nms:group methods](reference/nms-group.md): Methods on lists (nms:group) to add or remove records, import files and map Adobe audiences.
+- [nms:includeView methods](reference/nms-includeView.md): Turns an uploaded HTML archive into HTML whose resources are published (nms:includeView).
+- [nms:interaction methods](reference/nms-interaction.md): Hidden methods of the offer engine (nms:interaction) that generate propositions and compile scripts.
+- [nms:localOrder methods](reference/nms-localOrder.md): Methods for campaign orders in Distributed Marketing (nms:localOrder).
+- [nms:localValidationLog methods](reference/nms-localValidationLog.md): Approves or rejects the local target of a local approval task (nms:localValidationLog).
+- [nms:localValidationTask methods](reference/nms-localValidationTask.md): Hook that runs after a local approval task is created (nms:localValidationTask).
+- [nms:mobileApp methods](reference/nms-mobileApp.md): Methods behind the mobile application wizard (nms:mobileApp), mainly for iOS push.
+- [nms:newsgroup methods](reference/nms-newsgroup.md): Subscribes or unsubscribes an operator to the discussion forum of a record (nms:newsgroup).
+- [nms:offer methods](reference/nms-offer.md): Approval, deployment and preparation methods for marketing offers (nms:offer).
+- [nms:offerCategory methods](reference/nms-offerCategory.md): Folder, rights, deployment and publishing methods on offer categories (nms:offerCategory).
+- [nms:offerEnv methods](reference/nms-offerEnv.md): Folder tree and folder rights methods on offer environments (nms:offerEnv).
+- [nms:offerSpace methods](reference/nms-offerSpace.md): Asks for offer propositions and deploys or publishes offer spaces (nms:offerSpace).
+- [nms:operation methods](reference/nms-operation.md): Methods to create, approve, start and cancel marketing campaigns (nms:operation).
+- [nms:plan methods](reference/nms-plan.md): Folder tree and folder rights methods on marketing plans (nms:plan).
+- [nms:privacyRequest methods](reference/nms-privacyRequest.md): Creates and confirms privacy requests to access or delete personal data (nms:privacyRequest).
+- [nms:program methods](reference/nms-program.md): Folder tree and folder rights methods on marketing programs (nms:program).
+
+## Schema SOAP (purl-specFile)
+- [nms:purl methods](reference/nms-purl.md): Checks, builds and publishes personalized URLs (pURLs) for web applications.
+- [nms:recipient methods](reference/nms-recipient.md): Adds recipients to lists or removes them, and empties lists or recipient folders.
+- [nms:remaHypothesis methods](reference/nms-remaHypothesis.md): Schedules, calculates and stops response hypotheses, which measure the reactions to a delivery.
+- [nms:remoteTracking methods](reference/nms-remoteTracking.md): The protocol between the marketing instance and its tracking and redirection servers.
+- [nms:replicationStrategy methods](reference/nms-replicationStrategy.md): Sets up and runs the copy of staging table data to the Full FDA cloud database.
+- [nms:rtEvent methods](reference/nms-rtEvent.md): Sends transactional message events to Message Center, one at a time or as a collection.
+- [nms:seedMember#getAsModel](reference/nms-seedMember.md): Copies selected seed address templates into a delivery or campaign element, without saving them.
+- [nms:simulation methods](reference/nms-simulation.md): Schedules, runs and stops delivery and offer simulations, and builds their scope.
+- [nms:stock#Calculate](reference/nms-stock.md): Recalculates the stock used by the deliveries of a campaign.
+- [nms:subscription methods](reference/nms-subscription.md): Subscribes and unsubscribes recipients to information services, one by one or in bulk, and manages services.
+- [nms:supplier methods](reference/nms-supplier.md): Fills the cost categories and extraction settings of a delivery from its service provider.
+- [nms:task methods](reference/nms-task.md): Completes, cancels, approves and checks marketing campaign tasks.
+- [nms:typologyRule#GenerateVolumeLines](reference/nms-typologyRule.md): Creates availability lines for a capacity rule over a repeated schedule.
+- [nms:visitor#updateFacebookProfile](reference/nms-visitor.md): Records a Facebook access token so that a workflow can create or update the visitor profile.
+- [nms:webApp methods](reference/nms-webApp.md): Publishes, translates and maintains web applications and surveys.
+- [nms:webForm methods](reference/nms-webForm.md): Serves the old version 4 web forms.
+- [xtk:abstractForm methods](reference/xtk-abstractForm.md): Editor helpers shared by web applications and reports.
+- [xtk:counter#IncreaseValue](reference/xtk-counter.md): Increases a named counter and returns the new value.
+- [xtk:dataTransfer methods](reference/xtk-dataTransfer.md): Runs, previews and cleans up import and export jobs.
+- [xtk:dictionaryString methods](reference/xtk-dictionaryString.md): Fills in the missing MD5 values of translation strings.
+- [xtk:enum methods](reference/xtk-enum.md): Cleans enumeration values with aliases and maintains their order.
+- [xtk:fileRes methods](reference/xtk-fileRes.md): Stores uploaded files, publishes them and returns their server path or public URL.
+- [xtk:specFile methods](reference/xtk-specFile.md): Builds export packages from a package definition or a selection of records.
+
+## Schema and workflow objects
+- [Enumeration and EnumerationValue objects](reference/Enumeration.md): A list of allowed values defined in a schema, and the single values in it.
+- [Schema object](reference/Schema.md): Describes a data schema (tables, fields, keys, enumerations) as read with application.getSchema.
+- [SchemaKey object](reference/SchemaKey.md): One key of a schema element, with the fields that make it up.
+- [SchemaNode object](reference/SchemaNode.md): One element, attribute or link in the tree of a data schema.
+- [source object (import and export calculated fields)](reference/Source.md): Rejects the current line or writes a warning from the script of a calculated field in an import or export.
+- [WorkflowTask (the task object in workflow scripts)](reference/WorkflowTask.md): The current workflow task, used to activate transitions, finish the task and schedule the next run.
+
+## Session and data SOAP
+- [xtk:operator](reference/xtk-operator.md): Checks the rights of the current operator and resets operator passwords.
+- [xtk:serverOptions](reference/xtk-serverOptions.md): Loads and saves server settings of the deployment wizard, and declares a new instance.
+- [xtk:session](reference/xtk-session.md): Logon, writing and deleting records, identifiers, options, caches and server information. Includes xtk.session.Write, the standard way to save data.
+- [xtk:sql](reference/xtk-sql.md): Runs a SQL script that is stored in Campaign as an xtk:sql record.
+- [xtk:sqlDM](reference/xtk-sqlDM.md): Runs a SQL script that is stored in Campaign as an xtk:sqlDM record.
+- [xtk:sqlSchema](reference/xtk-sqlSchema.md): Reads the physical database structure and builds or changes schemas to match it.
+
+## Text, dates, crypto
+- [Date functions](reference/date-functions.md): Format and parse dates with Adobe Campaign format codes, and read the locale of the current operator.
+- [Hash and HMAC functions](reference/digest-functions.md): Compute MD5 and SHA hashes of a string as hexadecimal text, and HMAC signatures as Base64 text.
+- [Encryption and obfuscation functions](reference/encryption-functions.md): AES and DES encryption, password hashing, obfuscation of identifiers, and the internal functions you should not use.
+- [Escaping functions](reference/escaping-functions.md): Make text safe to insert into XML, HTML or a URL, decode URL text, and turn HTML into plain text.
+- [Working with dates](reference/guide-dates.md): How to get, read, format, compare and query dates and date-times in server-side scripts.
+- [Escaping values](reference/guide-escaping.md): Which escaping method to use when you put a value into HTML, XML, a URL, client-side JavaScript, SQL or an XTK expression.
+- [Template output functions](reference/output-functions.md): Add text to the output that a template script produces, and capture part of the output in a delivery.
+- [Signing functions](reference/signing-functions.md): Build a signed JSON Web Token, and two internal helpers for signed tracking links.
+- [UUID functions](reference/uuid-functions.md): Generate a new universally unique identifier, or convert a numeric ID to the UUID form that a schema expects.
+
+## Web, sessions, security
+- [Cookie](reference/Cookie.md): A browser cookie, read from request.cookies or sent with response.addCookie.
+- [HttpServletRequest](reference/HttpServletRequest.md): The incoming HTTP request of a JSSP or web app, available as the global object request.
+- [HttpServletResponse](reference/HttpServletResponse.md): The HTTP response of a JSSP or web app, available as the global object response.
+- [HTTP helper functions](reference/http-helper-functions.md): getUrl reads a page as text. The other functions serve Adobe's Analytics and monitoring integrations.
+- [Image functions](reference/image-functions.md): Get the URL or the HTML tag of a public resource image.
+- [IMS functions](reference/ims-functions.md): Adobe IMS logon helpers used by Adobe's logon and integration code.
+- [Internal secret functions](reference/internal-secret-functions.md): Functions that return keys and credentials of Adobe's integrations. Do not use them in custom code.
+- [Logon functions](reference/logon-functions.md): Switch the operator that a server-side script runs as, and switch back.
+- [Servlet functions](reference/servlet-functions.md): Global functions of JSSP and web apps for web tracking, CAPTCHA, XML escaping and IMS calls.
+- [Visitor functions](reference/visitor-functions.md): Get the name of the visitor tracking cookie and create a new visitor ID.
+- [Web security functions](reference/web-security-functions.md): Checks used by Adobe's page framework for HTTP access, security tokens, error details and named rights.
+
+## Workflow and query SOAP
+- [xtk:conflict methods](reference/xtk-conflict.md): Settle a stored conflict by taking the new version, keeping the current one, or declaring it resolved.
+- [xtk:folder methods](reference/xtk-folder.md): Check write access on folders, find a usable folder, list and create folders, and move records between them.
+- [xtk:fusion methods](reference/xtk-fusion.md): Merge two records into one, in two steps, first preparing the merge and then running it.
+- [xtk:job methods](reference/xtk-job.md): Submit long operations as jobs, follow their progress, and pause or cancel them.
+- [xtk:queryDef methods](reference/xtk-queryDef.md): Methods of a query object besides ExecuteQuery, such as getting the SQL, selecting all fields and building records from templates.
+- [xtk:workflow methods](reference/xtk-workflow.md): Start, pause, stop and signal workflows, run templates, answer approval tasks, and helpers used by the workflow editor.
+
+## XML (DOM) and SOAP clients
+- [DOMAttr](reference/DOMAttr.md): One attribute of an XML element, as an object.
+- [DOMCharacterData](reference/DOMCharacterData.md): Text, CDATA and comment nodes, with methods to edit their text.
+- [DOMDocument](reference/DOMDocument.md): An XML document in the DOM model. Parse, load, build and serialize XML.
+- [DOMElement](reference/DOMElement.md): An XML element in the DOM model. Read and write attributes, typed values and child elements.
+- [DOMNode](reference/DOMNode.md): The base of all DOM objects. Walk, compare and change the XML tree.
+- [EntityCollection](reference/EntityCollection.md): A list of child records inside an entity, such as the attachments of a delivery.
+- [HttpSoapConnection](reference/HttpSoapConnection.md): The HTTP connection that a SoapService uses to reach a web service.
+- [SoapService](reference/SoapService.md): Calls a SOAP web service. You declare each operation, then call it like a JavaScript function.
+- [XML in scripts, E4X and DOM](reference/guide-xml.md): How to tell E4X from DOM, convert between them, and do the common XML operations in each.
